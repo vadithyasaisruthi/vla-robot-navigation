@@ -1,0 +1,6 @@
+torch
+transformers>=4.40,<5
+minigrid>=2.3
+gymnasium
+numpy
+Pillow
