@@ -19,30 +19,37 @@ The first run downloads pretrained CLIP weights. CPU execution is supported but 
 - Evaluate action accuracy on held-out expert trajectories and closed-loop goal-reaching success using separate seeds.
 ## Experimental Results
 
-The initial experiment was conducted using a pretrained CLIP model and a PyTorch-based action prediction network in the MiniGrid simulation environment.
+Two experiments were conducted to investigate the effect of increasing training demonstrations and training epochs on navigation performance.
 
-| Evaluation Metric | Result |
-|---|---:|
-| Training Episodes | 20 |
-| Training Epochs | 30 |
-| Evaluation Episodes | 10 |
-| Initial Training Loss | 1.1427 |
-| Final Training Loss | 0.7654 |
-| Held-out Action Prediction Accuracy | 75.61% |
-| Navigation Success Rate | 20.00% |
+| Parameter | Experiment 1 | Experiment 2 |
+|---|---:|---:|
+| Training Episodes | 20 | 100 |
+| Training Epochs | 30 | 100 |
+| Evaluation Episodes | 10 | 30 |
+| Final Training Loss | 0.7654 | 0.4895 |
+| Action Prediction Accuracy | 75.61% | 72.80% |
+| Navigation Success Rate | 20.00% | 16.67% |
 
-### Observations
+### Results and Discussion
 
-The reduction in training loss demonstrates that the model learns action patterns from expert demonstrations. However, the difference between action prediction accuracy and navigation success highlights the challenge of sequential decision-making and error accumulation in autonomous navigation.
+Increasing the training episodes and epochs reduced the final training loss by approximately 36%. However, the improvement in training loss did not translate into better action prediction accuracy or navigation success.
 
-### Future Improvements
+These observations highlight the challenges of generalization and sequential decision-making in imitation learning. Possible contributing factors include error accumulation, limited spatial representations and differences in evaluation sample sizes.
 
-- Increase the number of expert demonstrations.
-- Evaluate navigation across diverse environments.
-- Introduce multiple natural-language instructions.
-- Compare different multimodal feature fusion strategies.
-- Explore DAgger and reinforcement learning for improved navigation performance.
+### Limitations
 
+- Experiments were conducted in a simulated MiniGrid environment.
+- The current implementation uses a fixed language instruction.
+- The model has not been evaluated on physical robotic hardware.
+- Further controlled experiments are required to establish the causes of performance differences.
+
+### Future Work
+
+- Introduce spatial and positional features.
+- Evaluate different action prediction architectures.
+- Introduce diverse natural-language instructions.
+- Explore DAgger and reinforcement learning.
+- Conduct controlled ablation studies using consistent evaluation seeds.
 ## Limitations and status
 This is a starter implementation, not a trained or validated research checkpoint. The empty-room task uses a fixed mission and full rendered observations, so it does not establish language grounding or generalization to different instructions. No physical robot is involved. Results must be measured by running the experiment; no performance claims are made here.
 
