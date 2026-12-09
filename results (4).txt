@@ -1,0 +1,33 @@
+VLA Robot Navigation — Experimental Results
+
+Experiment 1
+Training episodes: 20
+Training epochs: 30
+Evaluation episodes: 10
+Epoch 1: loss=1.1427
+Epoch 6: loss=0.8781
+Epoch 11: loss=0.7967
+Epoch 16: loss=0.8019
+Epoch 21: loss=0.7723
+Epoch 26: loss=0.7756
+Epoch 30: loss=0.7654
+Held-out action accuracy: 75.61%
+Navigation success: 20.00%
+
+Experiment 2
+Training episodes: 100
+Training epochs: 100
+Evaluation episodes: 30
+Epoch 66: loss=0.7018
+Epoch 71: loss=0.6759
+Epoch 76: loss=0.6458
+Epoch 81: loss=0.6124
+Epoch 86: loss=0.5774
+Epoch 91: loss=0.5432
+Epoch 96: loss=0.5117
+Epoch 100: loss=0.4895
+Held-out action accuracy: 72.80%
+Navigation success: 16.67%
+
+Observation: Final training loss decreased, but held-out action accuracy and navigation success did not improve. Different evaluation sample sizes limit direct comparison.
+Source: Transcribed from previously shared Colab outputs and experiment settings; selected logged epochs only, not a complete raw training log.
